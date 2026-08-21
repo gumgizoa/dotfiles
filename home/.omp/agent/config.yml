@@ -1,14 +1,13 @@
 symbolPreset: unicode
-theme: 
+theme:
   dark: titanium
 setupVersion: 1
-modelRoles: 
+modelRoles:
+  default: anthropic/claude-sonnet-5:high
   slow: anthropic/claude-opus-4-8:xhigh
+  plan: anthropic/claude-opus-4-8:xhigh
   smol: anthropic/claude-haiku-4-5:xhigh
-  default: cursor/gpt-5.6-sol-high
-disabledExtensions: 
+disabledExtensions:
   []
 steeringMode: one-at-a-time
-disabledProviders: 
-  - builtin-defaults
-defaultThinkingLevel: auto
+
