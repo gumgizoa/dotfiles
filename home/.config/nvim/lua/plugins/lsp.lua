@@ -176,9 +176,9 @@ return {
           map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next Diagnostic")
           map("n", "<leader>e", vim.diagnostic.open_float, "Show Diagnostic")
 
-          -- Inlay hints: on by default, toggleable
+          -- Inlay hints: off by default, toggleable
           if client and client:supports_method("textDocument/inlayHint") then
-            vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+            vim.lsp.inlay_hint.enable(false, { bufnr = ev.buf })
             map("n", "<leader>th", function()
               vim.lsp.inlay_hint.enable(
                 not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }),
