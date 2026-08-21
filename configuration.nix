@@ -39,8 +39,11 @@
       "can1357/tap"
     ];
     brews = [
+      "bazelisk"
       "bun"
+      "cmake"
       "herdr"
+      "ninja"
       "omp"
       "rustup"
     ];
