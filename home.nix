@@ -40,6 +40,23 @@ in
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
 
+  # Pulls the phone's camera roll onto this machine (the phone runs Syncthing-Fork
+  # and is the only sender). devices/folders here are authoritative: anything added
+  # by hand in the web GUI at 127.0.0.1:8384 is reverted on restart.
+  services.syncthing = {
+    enable = true;
+    settings = {
+      devices.phone.id = "TLX6FV5-PMTQQIM-MS2JVXS-E3IDQ5Z-AYZXVC5-4GSL7ZK-GAYUHL7-JDCJSAW";
+      folders."${config.home.homeDirectory}/Pictures/phone-sync" = {
+        # the phone must create its folder with this exact id, or the two never pair
+        id = "phone-camera";
+        label = "Phone camera";
+        devices = [ "phone" ];
+        type = "receiveonly";  # never push local changes back at the phone
+      };
+    };
+  };
+
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;      # ghost text from history
