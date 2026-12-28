@@ -60,4 +60,28 @@ sudo "$NIX_BIN" run github:nix-darwin/nix-darwin/nix-darwin-26.05#darwin-rebuild
 # If this still fails with "nix: command not found", open a new terminal
 # (Determinate adds nix to new shells' PATH) and re-run ./bootstrap.sh.
 
+echo "==> Step 5: herdr's Claude Code integration"
+# herdr reports each pane's agent session to its own server through a hook it
+# installs at ~/.claude/hooks/herdr-agent-state.sh, plus a SessionStart entry
+# in ~/.claude/settings.json. Neither is in this repo: herdr owns the script
+# and overwrites it whenever the integration version moves, and it writes the
+# absolute path for whichever user installs it. config.toml sets
+# onboarding = false, so herdr never offers to do this on its own.
+# The switch above installed herdr via Homebrew, but /opt/homebrew/bin only
+# reaches new shells (via brew shellenv in /etc/zshrc), not this one.
+HERDR_BIN="$(command -v herdr || true)"
+[ -n "$HERDR_BIN" ] || HERDR_BIN=/opt/homebrew/bin/herdr
+if [ -x "$HERDR_BIN" ]; then
+  # Non-fatal: a missing agent panel is not worth failing the whole bootstrap.
+  "$HERDR_BIN" integration install claude || \
+    echo "    Failed. Run it yourself later: herdr integration install claude"
+  # Other agents herdr can wire up, once their config dirs exist:
+  #   herdr integration install codex
+  #   herdr integration install opencode
+  # `herdr integration status` lists all of them and flags outdated ones;
+  # re-run the install after any herdr upgrade that bumps the version.
+else
+  echo "    herdr not found, skipping. Run later: herdr integration install claude"
+fi
+
 echo "==> Done. Use ./rebuild.sh for future changes."
