@@ -44,7 +44,6 @@
       "cmake"
       "herdr"
       "ninja"
-      "omp"
       "rustup"
     ];
     casks = [
