@@ -84,4 +84,25 @@ else
   echo "    herdr not found, skipping. Run later: herdr integration install claude"
 fi
 
+echo "==> Step 6: default Rust toolchain"
+# Homebrew installs the rustup *launcher*; it ships no toolchain, so a fresh
+# machine has rustup but no rustc or cargo until a toolchain is pulled down.
+# rustup is keg-only (it conflicts with the rust formula), so unlike herdr its
+# bin is NOT symlinked into /opt/homebrew/bin - home.nix puts the keg path on
+# PATH for zsh, which does not help this bash script.
+RUSTUP_BIN="$(command -v rustup || true)"
+[ -n "$RUSTUP_BIN" ] || RUSTUP_BIN=/opt/homebrew/opt/rustup/bin/rustup
+if [ -x "$RUSTUP_BIN" ]; then
+  # Downloads a few hundred MB. Non-fatal: Rust is not needed to have a
+  # working machine, and rustup can be re-run at any time.
+  "$RUSTUP_BIN" default stable || \
+    echo "    Failed. Run it yourself later: rustup default stable"
+  # Per-project toolchains belong in that project's rust-toolchain.toml, not
+  # here: rustup reads it and installs the pinned version on first cargo run.
+  # The machine this repo came from also carried nightly-2026-04-29; whatever
+  # needed it was never recorded, so it is deliberately not installed here.
+else
+  echo "    rustup not found, skipping. Run later: rustup default stable"
+fi
+
 echo "==> Done. Use ./rebuild.sh for future changes."

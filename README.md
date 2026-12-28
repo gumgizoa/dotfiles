@@ -46,7 +46,7 @@ Change the host label or CPU architecture if needed, and read the Homebrew clean
 ./bootstrap.sh
 ```
 
-`bootstrap.sh` does five things, in order:
+`bootstrap.sh` does six things, in order:
 
 1. Installs Determinate Nix, if it isn't already installed.
 2. Symlinks this repo to `~/.dotfiles`.
@@ -57,6 +57,9 @@ Change the host label or CPU architecture if needed, and read the Homebrew clean
 5. Installs herdr's Claude Code integration, so the agents panel can track each pane's session.
    herdr owns that hook and the `SessionStart` entry it adds to `~/.claude/settings.json`, so neither is checked in here.
    The step is non-fatal, and `herdr integration status` tells you later whether it took.
+6. Sets `rustup default stable`, since Homebrew ships the rustup launcher without any toolchain.
+   Also non-fatal, and it downloads a few hundred MB.
+   Toolchains a specific project needs belong in that project's `rust-toolchain.toml`, not here.
 
 After that, `darwin-rebuild` exists and you're on the normal workflow below.
 
