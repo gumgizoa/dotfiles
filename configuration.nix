@@ -34,7 +34,6 @@
     enable = true;
     onActivation.cleanup = "zap";  # remove anything not listed here
     onActivation.autoUpdate = true;
-    onActivation.upgrade = true;  # keep brews and casks current on every rebuild
     onActivation.extraFlags = [ "--force" ];
     taps = [
       "can1357/tap"

@@ -85,7 +85,7 @@ Edit the config files in place, then apply:
 That's it.
 No separate build-and-copy step.
 
-It also re-runs `herdr integration install claude`, because `onActivation.upgrade` keeps herdr current but leaves its hook script behind at the old integration version.
+It also re-runs `herdr integration install claude`, because a herdr upgrade leaves its hook script behind at the old integration version.
 The command is idempotent and changes nothing when the hook is already current.
 
 ## Make it yours
