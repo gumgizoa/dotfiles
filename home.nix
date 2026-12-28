@@ -9,7 +9,6 @@ in
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
-    # cli i use constantly
     ripgrep   # fast search
     fd        # fast find
     fzf       # fuzzy finder
